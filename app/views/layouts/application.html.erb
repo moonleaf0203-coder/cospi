@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Cospi" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Cospi">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  
+
+  <body>
+
+    <header class="cospi-header">
+
+      <%= link_to "Cospi!",
+          root_path,
+          class: "cospi-logo" %>
+
+      <div class="header-links">
+
+        <%= link_to "検索", tweets_path %>
+
+        <% if user_signed_in? %>
+
+          <%= link_to "マイページ",
+              user_path(current_user.id) %>
+
+        <% else %>
+
+          <%= link_to "ログイン",
+              new_user_session_path %>
+
+        <% end %>
+
+      </div>
+
+    </header>
+
+    <%= yield %>
+
+    <nav class="bottom-nav">
+
+      <%= link_to root_path do %>
+        <span class="nav-icon">⌂</span>
+        <span>ホーム</span>
+      <% end %>
+
+      <%= link_to tweets_path do %>
+        <span class="nav-icon">⚲</span>
+        <span>検索</span>
+      <% end %>
+
+      <%= link_to new_tweet_path do %>
+        <span class="nav-icon nav-add">＋</span>
+        <span>投稿</span>
+      <% end %>
+
+      <% if user_signed_in? %>
+
+        <%= link_to user_path(current_user.id) do %>
+          <span class="nav-icon">♙</span>
+          <span>マイページ</span>
+        <% end %>
+
+      <% else %>
+
+        <%= link_to new_user_session_path do %>
+          <span class="nav-icon">♙</span>
+          <span>ログイン</span>
+        <% end %>
+
+      <% end %>
+
+    </nav>
+
+  </body>
+</html>

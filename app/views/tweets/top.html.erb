@@ -1,0 +1,229 @@
+
+<div class="cospi-page">
+
+  <!-- ヒーローエリア -->
+  <section class="top-hero">
+
+    <div class="hero-background">
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-content">
+
+      <div class="hero-copy">
+
+        <span class="hero-label">
+          COSPLAY DISCOVERY PLATFORM
+        </span>
+
+        <h1>
+          好きなキャラに<br>
+          <span>もっと近づく。</span>
+        </h1>
+
+        <p>
+          コスプレの「知りたい」が見つかる。<br>
+          みんなの知識と経験を共有する口コミサイト。
+        </p>
+
+      </div>
+
+      <!-- 検索フォーム -->
+      <%= form_with url: tweets_path,
+                    method: :get,
+                    local: true,
+                    class: "top-search" do |f| %>
+
+        <%= f.text_field :search,
+            placeholder: "キャラクター名・作品名で検索",
+            class: "search-input" %>
+
+        <%= f.submit "→", class: "search-submit" %>
+
+      <% end %>
+
+      <div class="hero-note">
+        <span class="hero-note-icon">✦</span>
+        FIND YOUR FAVORITE, CREATE YOUR STYLE.
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="visual-circle visual-circle-one"></div>
+      <div class="visual-circle visual-circle-two"></div>
+
+      <div class="visual-star star-one">✦</div>
+      <div class="visual-star star-two">✧</div>
+      <div class="visual-star star-three">✦</div>
+
+      <div class="visual-text">
+        <span>YOUR</span>
+        <strong>FAVORITE</strong>
+        <span>YOUR STYLE</span>
+      </div>
+
+    </div>
+
+    <div class="hero-bottom">
+      <span>DISCOVER</span>
+      <span class="hero-bottom-line"></span>
+      <span>SHARE</span>
+      <span class="hero-bottom-line"></span>
+      <span>CREATE</span>
+    </div>
+
+  </section>
+
+
+  <!-- 人気キーワード -->
+  <section class="top-keywords">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="section-subtitle">POPULAR SEARCH</span>
+        <h2>人気の検索キーワード</h2>
+      </div>
+
+      <span class="section-decoration">01 / SEARCH</span>
+
+    </div>
+
+    <div class="keyword-list">
+
+        <% @popular_keywords.each do |keyword| %>
+
+            <%= link_to tweets_path(search: keyword), class: "keyword-chip" do %>
+
+                <span class="keyword-hash">#</span>
+                <%= keyword %>
+                <span class="keyword-arrow">↗️</span>
+
+            <% end %>
+
+        <% end %>
+
+    </div>
+  </section>
+
+
+  <!-- おすすめ投稿 -->
+  <section class="top-recommend">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="section-subtitle">PICK UP CONTENTS</span>
+        <h2>おすすめの投稿</h2>
+        <p class="section-description">
+          みんなのこだわりやアイデアをチェックしよう。
+        </p>
+      </div>
+
+      <%= link_to tweets_path, class: "more-link" do %>
+        もっと見る
+        <span>→</span>
+      <% end %>
+
+    </div>
+
+
+    <div class="recommend-list">
+
+      <% @recommended_tweets.each do |tweet| %>
+
+        <%= link_to tweet_path(tweet),
+            class: "recommend-card" do %>
+
+          <div class="recommend-image">
+
+            <% if tweet.image.attached? %>
+
+              <%= image_tag tweet.image %>
+
+            <% else %>
+
+              <div class="no-image">
+                <span>✦</span>
+                <p>NO IMAGE</p>
+              </div>
+
+            <% end %>
+
+            <span class="image-overlay">VIEW DETAIL ↗</span>
+
+          </div>
+
+
+          <div class="recommend-info">
+
+            <p class="recommend-character">
+              <span class="character-icon">✦</span>
+              <%= tweet.character_name %>
+            </p>
+
+            <h3>
+              <%= tweet.title %>
+            </h3>
+
+            <div class="recommend-tags">
+
+              <% tweet.tags.each do |tag| %>
+
+                <span>#<%= tag.name %></span>
+
+              <% end %>
+
+            </div>
+
+            <div class="recommend-card-bottom">
+
+              <span class="recommend-category">
+                COSPLAY POST
+              </span>
+
+              <p class="recommend-likes">
+                ♡ <%= tweet.likes.count %>
+              </p>
+
+            </div>
+
+          </div>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+
+  <!-- ページ下部 -->
+  <section class="top-bottom-banner">
+
+    <div class="banner-decoration">✦</div>
+
+    <span>YOUR COSPLAY JOURNEY STARTS HERE</span>
+
+    <h2>
+      「好き」を、もっと自由に。
+    </h2>
+
+    <p>
+      新しい発見も、誰かのこだわりも。<br>
+      あなたのコスプレをもっと楽しく。
+    </p>
+
+    <%= link_to tweets_path, class: "banner-link" do %>
+      投稿を見に行く
+      <span>→</span>
+    <% end %>
+
+  </section>
+
+</div>

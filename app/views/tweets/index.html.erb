@@ -1,0 +1,57 @@
+<h1>投稿一覧</h1>
+<%= button_to 'ログアウト', destroy_user_session_path, method: :delete %>
+
+<h3>投稿を検索</h3>
+
+<%= form_with url: tweets_path, method: :get do %>
+  <%= text_field_tag :search, params[:search] %>
+  <%= submit_tag "検索" %>
+<% end %>
+
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+    <%= submit_tag '検索' %>
+<% end %>
+
+<%= link_to "新規投稿", new_tweet_path %>
+
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+    
+<% @tweets.each do |tweet| %>
+  <div>
+    <% if tweet.user.image.attached? %>
+      <%= image_tag  tweet.user.image, size: '250x200'%>
+    <% end %>
+    <p><%= tweet.user.email %></p>
+    <p><%= tweet.title %></p>
+    <% tweet.tags.each do |tag| %>
+        <span><%= tag.name %></span>
+    <% end %>
+    <p><%= tweet.about %></p>
+    <% if tweet.image.attached? %>
+      <%= image_tag tweet.image, size: "250x200" %>
+    <% end %>
+    <p><%= tweet.character_name %></p>
+
+    <%= link_to "詳細", tweet_path(tweet) %>
+    <%= link_to "編集", edit_tweet_path(tweet) %>
+    <%= button_to "削除", tweet_path(tweet), method: :delete %>
+  </div>
+
+  <% if user_signed_in? %>
+    <% if current_user.already_liked?(tweet) %>
+      <%= button_to "いいねを取り消す（#{tweet.likes.count}）",
+          tweet_like_path(tweet, current_user.likes.find_by!(tweet_id: tweet.id)),
+          method: :delete %>
+    <% else %>
+      <%= button_to "いいね（#{tweet.likes.count}）",
+          tweet_likes_path(tweet),
+          method: :post %>
+    <% end %>
+  <% end %>
+
+<% end %>
